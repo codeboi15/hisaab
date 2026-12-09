@@ -1,0 +1,10 @@
+{
+  "_note": "Replace every value in [square brackets], then run: npm run brochure",
+  "websiteUrl": "[https://www.yourdomain.com]",
+  "websiteLabel": "[www.yourdomain.com]",
+  "email": "kumud.tayal.9@gmail.com",
+  "linkedinLabel": "",
+  "founderName": "Kumud Tayal",
+  "phone": "+91 98110 62693",
+  "year": "2026"
+}

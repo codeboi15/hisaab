@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Hisaab — Editorial Finance × Swiss Minimalism
+   Serif (Lora) for selected headlines, DM Sans for text and UI.
+   Hierarchy comes from type, rules and space, not colour fills.
+   ───────────────────────────────────────────────────────────── */
+
+@theme {
+  --font-serif: "Lora Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ivory: #F7F6F0;          /* page */
+  --color-ivory-2: #EFEEE7;        /* quiet alternate band, row hover */
+  --color-paper: #FCFBF8;          /* tables, inputs */
+  --color-navy: #172B3A;           /* headlines, primary actions, dark bands */
+  --color-navy-2: #22394A;
+  --color-forest: #47745A;         /* accent: emphasis, matched states, links */
+  --color-forest-dark: #3A604A;
+  --color-forest-light: #9CC1A6;   /* accent on navy */
+  --color-forest-wash: #E7EDE6;
+  --color-charcoal: #292E32;       /* body text */
+  --color-muted: #5C6166;          /* secondary text */
+  --color-subtle: #686D71;         /* captions (AA on ivory) */
+  --color-rule: #E8E9E5;           /* hairlines */
+  --color-rule-strong: #D6D7D0;    /* borders that must be visible */
+  --color-amber: #8F5512;          /* needs review */
+  --color-amber-wash: #F6EEDF;
+  --color-brick: #9A3B2E;          /* missing / at risk */
+  --color-brick-wash: #F6E7E3;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ivory font-sans text-charcoal antialiased;
+    font-size: 16px;
+    font-feature-settings: "ss01";
+  }
+  ::selection { background: #D5E3D7; color: var(--color-navy); }
+  :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 3px; }
+  section[id] { scroll-margin-top: 72px; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+/* Layout */
+@utility container-x { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10; }
+@utility grid-12 { @apply grid grid-cols-1 gap-x-8 lg:grid-cols-12; }
+
+/* Type */
+@utility display { @apply font-serif font-medium text-navy; letter-spacing: -0.022em; line-height: 1.06; }
+@utility headline { @apply font-serif text-[30px] font-medium leading-[1.15] text-navy sm:text-[40px]; letter-spacing: -0.018em; }
+@utility kicker { @apply text-[12px] font-semibold uppercase tracking-[0.14em] text-forest; }
+@utility index-num { @apply font-sans text-[12px] font-medium tracking-[0.06em] text-subtle; font-variant-numeric: tabular-nums; }
+@utility lead { @apply text-[17px] leading-[1.7] text-muted sm:text-[18px]; }
+@utility body-sm { @apply text-[15px] leading-[1.65] text-muted; }
+@utility tabular { font-variant-numeric: tabular-nums; }
+
+/* Controls: rectangular, quiet */
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-5 py-3 text-[15px] font-medium transition-colors duration-200 sm:whitespace-nowrap; }
+@utility btn-primary { @apply btn bg-navy text-ivory hover:bg-forest-dark; }
+@utility btn-outline { @apply btn border border-navy/25 text-navy hover:border-navy hover:bg-paper; }
+@utility link-arrow {
+  @apply inline-flex items-center gap-1.5 text-[15px] font-medium text-navy underline decoration-navy/25 underline-offset-[6px] transition-colors duration-200 hover:text-forest hover:decoration-forest;
+}
+@utility field {
+  @apply mt-1.5 block w-full rounded-[3px] border border-rule-strong bg-paper px-3.5 py-2.5 text-[15px] text-charcoal transition-colors placeholder:text-subtle focus:border-navy focus:outline-none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

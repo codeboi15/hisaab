@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!--
+  HISAAB — two-page A4 introduction (editable source)
+  • Edit copy directly in this file.
+  • Contact details come from brochure.config.json ({{tokens}} below).
+  • Rebuild the PDF with:  npm run brochure
+  • You can also open this file in Chrome and use Print → Save as PDF
+    (Paper A4, Margins: None, Background graphics: on) — tokens will show unreplaced.
+-->
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Hisaab: Research introduction</title>
+<style>
+  @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; unicode-range: U+20A0-20C0; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-ext-500-normal.woff2") format("woff2"); font-weight: 500; unicode-range: U+20A0-20C0; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-ext-600-normal.woff2") format("woff2"); font-weight: 600; unicode-range: U+20A0-20C0; }
+  @font-face { font-family: "Lora"; src: url("fonts/lora-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Lora"; src: url("fonts/lora-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Lora"; src: url("fonts/lora-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+
+  :root {
+    --ink: #172B3A; --ink2: #292E32; --muted: #5C6166; --subtle: #686D71;
+    --line: #D6D7D0; --soft: #E8E9E5; --paper: #F7F6F0; --paper2: #EFEEE7;
+    --teal: #47745A; --tealsoft: #E7EDE6; --tealbright: #9CC1A6; --amber: #8F5512;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9d6cf; }
+  body { font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact;  }
+  .page { width: 210mm; height: 297mm; margin: 0 auto 8mm; background: var(--paper); position: relative; overflow: hidden; padding: 14mm 15mm 0; display: flex; flex-direction: column; }
+  @media print { html, body { background: none; } .page { margin: 0; page-break-after: always; break-after: page; } .page:last-child { page-break-after: auto; break-after: auto; } }
+
+  .eyebrow { font-size: 7.6pt; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--teal); }
+  h2 { font-family: "Lora", Georgia, serif; font-size: 15.5pt; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; margin-top: 1.6mm; }
+  p { font-size: 9.4pt; line-height: 1.55; color: var(--muted); }
+
+  /* header / footer */
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .top .meta { font-size: 7.6pt; color: var(--subtle); letter-spacing: .02em; }
+  .logo { height: 9mm; width: auto; display: block; }
+  .foot { margin-top: auto; border-top: 1px solid var(--line); padding: 3.2mm 0 6mm; display: flex; justify-content: space-between; gap: 8mm; font-size: 6.9pt; color: var(--subtle); line-height: 1.45; }
+
+  /* PAGE 1 */
+  .hero { margin-top: 10mm; }
+  .hero h1 { font-family: "Lora", Georgia, serif; font-size: 27pt; line-height: 1.06; font-weight: 500; letter-spacing: -.02em;  }
+  .hero h1 span { color: var(--teal); font-style: italic; }
+  .hero .sub { margin-top: 5mm; font-size: 11.5pt; color: var(--ink2); font-weight: 500; letter-spacing: -.005em; }
+  .rule { height: 1px; background: var(--line); margin: 7mm 0 6.5mm; }
+
+  .p1grid { display: grid; grid-template-columns: 1fr 76mm; gap: 10mm; }
+  .problem p.lede { font-size: 10.6pt; line-height: 1.55; color: var(--ink2); margin-top: 3mm; }
+  .pains { list-style: none; margin-top: 5mm; border-top: 1px solid var(--line); }
+  .pains li { display: grid; grid-template-columns: 9mm 1fr; padding: 2.25mm 0; border-bottom: 1px solid var(--line); }
+  .pains .n { font-size: 8pt; font-weight: 600; color: var(--teal); padding-top: .4mm; font-variant-numeric: tabular-nums; }
+  .pains b { display: block; font-family: "Lora", Georgia, serif; font-size: 10.2pt; font-weight: 500; color: var(--ink); }
+  .pains span { display: block; font-size: 8.3pt; color: var(--muted); line-height: 1.45; margin-top: .6mm; }
+
+  .mock { background: #FCFBF8; border: 1px solid var(--line); border-radius: .6mm; overflow: hidden;  }
+  .mock .hd { display: flex; justify-content: space-between; align-items: center; padding: 3mm 3.5mm; border-bottom: 1px solid var(--soft); font-size: 7.4pt; font-weight: 600; }
+  .pill { font-size: 6pt; font-weight: 500; color: var(--subtle); border: 1px solid var(--line); background: var(--paper); border-radius: 10mm; padding: .5mm 2mm; }
+  .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2mm; padding: 3mm 3.5mm; }
+  .steps div { font-size: 6.2pt; font-weight: 500; color: var(--ink2); }
+  .steps div::before { content: ""; display: block; height: .8mm; border-radius: 1mm; background: var(--teal); margin-bottom: 1.2mm; }
+  .steps div.off { color: var(--subtle); } .steps div.off::before { background: var(--line); }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: .6mm 2mm; padding: 2.4mm 3.5mm; border-top: 1px solid var(--soft); }
+  .row .who { font-size: 7.2pt; font-weight: 500; } .row .ref { font-size: 6.2pt; color: var(--subtle); }
+  .row .amt { font-size: 7.2pt; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+  .row .st::before { content: ""; display: inline-block; width: 1.5mm; height: 1.5mm; background: currentColor; margin-right: 1.4mm; vertical-align: .15mm; }
+  .row .st { grid-column: 1 / -1; font-size: 6.6pt; font-weight: 500; color: var(--teal); }
+  .row .st.w { color: var(--amber); }
+  .mock .ft { display: flex; justify-content: space-between; align-items: center; padding: 2.6mm 3.5mm; border-top: 1px solid var(--line); background: var(--paper); font-size: 6.4pt; color: var(--muted); }
+  .btns { white-space: nowrap; } .btns span { display: inline-block; font-size: 6.2pt; font-weight: 600; border-radius: .6mm; padding: 1mm 2.2mm; margin-left: 1mm; border: 1px solid var(--line); background: #FCFBF8; color: var(--ink2); }
+  .btns span.k { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .cap { font-size: 6.4pt; color: var(--subtle); text-align: center; margin-top: 2.4mm; line-height: 1.4; }
+
+  .intro { margin-top: 7mm; background: var(--ink); color: #fff; border-radius: .6mm; padding: 7mm 8mm; display: grid; grid-template-columns: 1fr 66mm; gap: 9mm; align-items: center; }
+  .intro .eyebrow { color: var(--tealbright); }
+  .intro .big { font-family: "Lora", Georgia, serif; font-size: 12pt; line-height: 1.45; font-weight: 500; color: #fff; margin-top: 2.6mm; }
+  .intro ul { list-style: none; }
+  .intro li { font-size: 8.4pt; color: rgba(255,255,255,.78); line-height: 1.45; padding: 2.3mm 0; border-top: 1px solid rgba(255,255,255,.12); }
+  .intro li:first-child { border-top: 0; padding-top: 0; }
+  .intro li b { display: block; color: #fff; font-weight: 600; font-size: 8.8pt; }
+
+  /* PAGE 2 */
+  .status { margin-top: 5mm; display: flex; gap: 3mm; align-items: center; background: var(--paper2); border: 1px solid var(--line); border-radius: .6mm; padding: 2.6mm 3.6mm; font-size: 7.8pt; color: var(--ink2); line-height: 1.45; }
+  .status i { flex: 0 0 auto; font-style: normal; font-size: 6.6pt; font-weight: 600; color: var(--muted); border: 1px solid var(--line); background: var(--paper); border-radius: 10mm; padding: .5mm 2.2mm; }
+  .sec { margin-top: 5mm; }
+  .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm; margin-top: 4mm; }
+  .cap6 { background: #FCFBF8; border: 1px solid var(--line); border-radius: .6mm; padding: 3mm 3.6mm; }
+  .cap6 .t { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+  .cap6 b { font-family: "Lora", Georgia, serif; font-size: 9.6pt; font-weight: 500; }
+  .cap6 em { font-style: normal; font-size: 6pt; font-weight: 600; color: var(--subtle); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .cap6 p { font-size: 7.9pt; line-height: 1.45; margin-top: 1.4mm; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; margin-top: 4mm; }
+  .aud { border-radius: .6mm; padding: 3.6mm 4.4mm; border: 1px solid var(--line); background: #FCFBF8; }
+  .aud .l { font-size: 7pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+  .aud p { font-family: "Lora", Georgia, serif; font-size: 9.6pt; color: var(--ink); line-height: 1.45; margin-top: 1.6mm; font-weight: 500; }
+  .aud small { display: block; font-size: 7.4pt; color: var(--muted); margin-top: 1.8mm; line-height: 1.4; }
+
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 4mm; }
+  .flow div { position: relative; padding-right: 4mm; }
+  .flow .num { width: 7mm; height: 7mm; border-radius: 0; border: 1px solid var(--line); background: #FCFBF8; font-size: 7pt; font-weight: 600; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+  .flow div:not(:last-child)::after { content: ""; position: absolute; left: 8mm; right: 1mm; top: 3.5mm; height: 1px; background: var(--line); }
+  .flow div:last-child .num { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .flow b { display: block; font-family: "Lora", Georgia, serif; font-size: 10.4pt; font-weight: 500; margin-top: 2.2mm; }
+  .flow span { display: block; font-size: 7.6pt; color: var(--muted); line-height: 1.42; margin-top: .8mm; }
+  .note { margin-top: 3.6mm; font-size: 7.6pt; color: var(--ink2); line-height: 1.45; }
+  .note b { color: var(--teal); font-weight: 600; }
+
+  .partner { margin-top: 5mm; background: var(--ink); color: #fff; border-radius: .6mm; padding: 6mm 7.5mm; display: grid; grid-template-columns: 1fr 74mm; align-items: start; gap: 8mm; }
+  .partner .eyebrow { color: var(--tealbright); }
+  .partner h2 { color: #fff; font-size: 16pt; }
+  .partner p { color: rgba(255,255,255,.76); font-size: 8.8pt; margin-top: 2.4mm; }
+  .cta { display: inline-block; margin-top: 4.5mm; background: var(--tealbright); color: var(--ink); font-weight: 600; font-size: 9pt; padding: 2.4mm 4.4mm; border-radius: .6mm; }
+  .contact { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: .6mm; padding: 4.4mm; display: flex; flex-direction: column; gap: 3.4mm; }
+  .contact .rowc { display: grid; grid-template-columns: 1fr 21mm; gap: 3mm; align-items: center; }
+  .contact dl { font-size: 7.8pt; line-height: 1.35; }
+  .contact dt { color: rgba(255,255,255,.5); font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; margin-top: 2mm; }
+  .contact dt:first-child { margin-top: 0; }
+  .contact dd { color: #fff; font-weight: 500; word-break: break-word; }
+  .qr { width: 21mm; height: 21mm; background: #FCFBF8; border-radius: .6mm; padding: 1.4mm; display: flex; align-items: center; justify-content: center; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .qr.ph { background: transparent; border: 1px dashed rgba(255,255,255,.4); font-size: 6pt; color: rgba(255,255,255,.6); text-align: center; line-height: 1.3; }
+  /* Research positioning: questions panel (page 1) */
+  .qbox { align-self: start; background: #FCFBF8; border: 1px solid var(--line); border-radius: .6mm; padding: 4.2mm 4.4mm 1.6mm; }
+  .qbox .pains { margin-top: 3mm; }
+  .qbox .pains li:last-child { border-bottom: 0; }
+  .stage { display: inline-block; margin-top: 4mm; font-size: 7pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); border: 1px solid var(--line); padding: .8mm 2.4mm; }
+</style>
+</head>
+<body>
+
+<!-- ═════════════════════════ PAGE 1 ═════════════════════════ -->
+<section class="page">
+  <div class="top">
+    {{LOGO}}
+    <div class="meta"><span class="stage" style="margin:0">Currently in the research and discovery phase</span></div>
+  </div>
+
+  <div class="hero">
+    <h1>Understanding accounting better.<br><span>Exploring how to make it simpler.</span></h1>
+    <p class="sub">An early-stage initiative exploring how technology can simplify accounting operations for Indian businesses.</p>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="p1grid">
+    <div class="problem">
+      <div class="eyebrow">Before building software, we want to understand the problem.</div>
+      <p class="lede">Accounting is essential to every business, yet a considerable amount of everyday financial work involves collecting documents, entering information, reconciling records and resolving mismatches.</p>
+      <ul class="pains">
+        <li><span class="n">01</span><div><b>Collecting documents</b><span>Bills, invoices and statements gathered through email, WhatsApp and portals.</span></div></li>
+        <li><span class="n">02</span><div><b>Entering information</b><span>Vendor details, GSTIN, tax heads and ledger mapping, recorded in the books.</span></div></li>
+        <li><span class="n">03</span><div><b>Reconciling records</b><span>Bank statements, vendor ledgers and GSTR-2B matched against the books.</span></div></li>
+        <li><span class="n">04</span><div><b>Resolving mismatches</b><span>Duplicates, short payments, value differences and missing invoices.</span></div></li>
+        <li><span class="n">05</span><div><b>Closing the month</b><span>Bringing it together in time for review, reporting and compliance.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="qbox">
+      <div class="eyebrow">Questions we are asking</div>
+      <ul class="pains">
+        <li><span class="n">01</span><div><b>Where does the time go?</b><span>Which everyday tasks take the most effort.</span></div></li>
+        <li><span class="n">02</span><div><b>Where do errors creep in?</b><span>Which steps lead to rework or late surprises.</span></div></li>
+        <li><span class="n">03</span><div><b>What works well today?</b><span>Which tools and checks teams would keep.</span></div></li>
+        <li><span class="n">04</span><div><b>What would actually help?</b><span>Which improvements professionals would value and trust.</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="intro">
+    <div>
+      <div class="eyebrow">About Hisaab</div>
+      <p class="big">We are researching how Indian businesses and CA firms manage everyday accounting operations, from bookkeeping and invoice processing to reconciliations and financial reporting. We are speaking with professionals to understand the problems that matter before building solutions.</p>
+    </div>
+    <ul>
+      <li><b>There may be a better way</b>Opportunities to make these workflows more structured, accurate and efficient.</li>
+      <li><b>The people doing the work know best</b>So we want to learn directly from them.</li>
+      <li><b>We are starting by listening</b>No product to sell, and no assumptions about what is needed.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <span>Hisaab is an early-stage research initiative. It has no product, platform or integrations available today.</span>
+    <span>1 / 2</span>
+  </div>
+</section>
+
+<!-- ═════════════════════════ PAGE 2 ═════════════════════════ -->
+<section class="page">
+  <div class="top">
+    {{LOGO}}
+    <div class="meta">Research areas and how to get involved</div>
+  </div>
+
+  <div class="status"><i>Status</i><span>Hisaab is in its <b>research and discovery phase</b>. The areas below are what we want to understand, not product features. Nothing is available to use or subscribe to.</span></div>
+
+  <div class="sec">
+    <div class="eyebrow">What we are researching</div>
+    <div class="caps">
+      <div class="cap6"><div class="t"><b>Bookkeeping and entry</b><em>Researching</em></div><p>How transactions are recorded, and how ledgers and tax heads are chosen and checked.</p></div>
+      <div class="cap6"><div class="t"><b>Purchase invoices</b><em>Researching</em></div><p>How invoices arrive, how details are captured and verified, and where delays occur.</p></div>
+      <div class="cap6"><div class="t"><b>Bank and vendor reconciliation</b><em>Researching</em></div><p>How statements and vendor ledgers are matched with the books.</p></div>
+      <div class="cap6"><div class="t"><b>GST validation</b><em>Researching</em></div><p>How purchase registers are compared with GSTR-2B and ITC issues followed up.</p></div>
+      <div class="cap6"><div class="t"><b>Document collection</b><em>Researching</em></div><p>How documents are requested, tracked and filed, and how much follow-up it takes.</p></div>
+      <div class="cap6"><div class="t"><b>Month-end processes</b><em>Researching</em></div><p>How teams plan, review and close each month, and what holds the close up.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow">Who we want to speak with</div>
+    <div class="two">
+      <div class="aud"><div class="l">CA firms and accounting professionals</div><p>How firms manage multiple client accounts, organise their teams, and handle recurring bookkeeping, reconciliation and compliance.</p><small>CA partners, accountants, bookkeepers and outsourced accounting providers.</small></div>
+      <div class="aud"><div class="l">Growing businesses</div><p>How owners and finance teams manage everyday accounting, coordinate with their CAs and keep accurate records.</p><small>Founders, SME owners, finance managers and accounts teams.</small></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow">Our research approach</div>
+    <div class="flow">
+      <div><span class="num">01</span><b>Listen</b><span>Speak with CA firms, accountants and businesses.</span></div>
+      <div><span class="num">02</span><b>Understand</b><span>Document existing workflows and recurring challenges.</span></div>
+      <div><span class="num">03</span><b>Explore</b><span>Identify where technology could genuinely help.</span></div>
+      <div><span class="num">04</span><b>Evaluate</b><span>Decide which problems are worth solving and validate approaches.</span></div>
+    </div>
+    <p class="note"><b>We are at the beginning.</b> None of these stages is complete, and we will only decide what to build once we have listened.</p>
+  </div>
+
+  <div class="partner">
+    <div>
+      <div class="eyebrow">Get involved</div>
+      <h2>Help shape what Hisaab explores next.</h2>
+      <p>We are looking to connect with CA firms, accountants and businesses willing to share their experiences. A conversation takes about 20 minutes. No client data is needed, and it is a research discussion, not a sales pitch.</p>
+      <span class="cta">Schedule a research conversation<svg width="9" height="9" viewBox="0 0 10 10" style="margin-left:1.6mm;vertical-align:-.2mm"><path d="M1 5h7M5.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    </div>
+    <div class="contact">
+      <div class="rowc">
+        <dl>
+          <dt>Website</dt><dd>{{WEBSITE_LABEL}}</dd>
+          <dt>Email</dt><dd>{{EMAIL}}</dd>
+          {{PHONE_BLOCK}}
+        </dl>
+        {{QR}}
+      </div>
+      <dl>
+        <dt>Founder</dt><dd>{{FOUNDER}}</dd>
+        {{LINKEDIN_BLOCK}}
+      </dl>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Hisaab is an early-stage research initiative. It has no product, integrations or partnerships.</span>
+    <span>2 / 2</span>
+  </div>
+</section>
+
+</body>
+</html>
