@@ -1,7 +1,7 @@
 {
   "_note": "Replace every value in [square brackets], then run: npm run brochure",
-  "websiteUrl": "[https://www.yourdomain.com]",
-  "websiteLabel": "[www.yourdomain.com]",
+  "websiteUrl": "https://www.hisaablabs.co.in",
+  "websiteLabel": "www.hisaablabs.co.in",
   "email": "kumud.tayal.9@gmail.com",
   "linkedinLabel": "",
   "founderName": "Kumud Tayal",
