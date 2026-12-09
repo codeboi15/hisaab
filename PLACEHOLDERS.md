@@ -29,7 +29,7 @@ Search the project for `[` to catch anything missed.
 | `websiteLabel` | `[www.yourdomain.com]` |
 | `email` | `kumud.tayal.9@gmail.com` (done) |
 | `linkedinLabel` | `""` (hidden; add a label to show a LinkedIn line) |
-| `founderName` | `Kumud Tayal` (done) |
+| `founderName` | `""` (hidden; set a name to show a Founder line) |
 | `phone` | `+91 98110 62693` (done) |
 | `year` | `2026` |
 

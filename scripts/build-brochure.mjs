@@ -18,6 +18,10 @@ const dist = join(dir, "dist");
 const cfg = JSON.parse(readFileSync(join(dir, "brochure.config.json"), "utf8"));
 const isPh = (v) => !v || /\[.*\]/.test(v);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// Founder and LinkedIn lines are optional: leave founderName / linkedinLabel empty to hide them.
+const person =
+  (cfg.founderName ? `<dt>Founder</dt><dd>${esc(cfg.founderName)}</dd>` : "") +
+  (cfg.linkedinLabel ? `<dt>LinkedIn</dt><dd>${esc(cfg.linkedinLabel)}</dd>` : "");
 
 // Logo: inline the wordmark SVG so the PDF keeps it as crisp vectors.
 const logo = readFileSync(join(root, "brand", "hisaab-wordmark.svg"), "utf8")
@@ -35,8 +39,7 @@ const html = readFileSync(join(dir, "brochure.html"), "utf8")
   .replaceAll("{{YEAR}}", esc(cfg.year || new Date().getFullYear()))
   .replaceAll("{{WEBSITE_LABEL}}", esc(cfg.websiteLabel))
   .replaceAll("{{EMAIL}}", esc(cfg.email))
-  .replaceAll("{{FOUNDER}}", esc(cfg.founderName))
-  .replaceAll("{{LINKEDIN_BLOCK}}", cfg.linkedinLabel ? `<dt>LinkedIn</dt><dd>${esc(cfg.linkedinLabel)}</dd>` : "")
+  .replaceAll("{{PERSON_BLOCK}}", person ? `<dl>${person}</dl>` : "")
   .replaceAll("{{PHONE_BLOCK}}", cfg.phone ? `<dt>Phone</dt><dd>${esc(cfg.phone)}</dd>` : "")
   .replaceAll("{{QR}}", qr);
 
