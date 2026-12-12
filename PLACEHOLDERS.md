@@ -6,8 +6,8 @@ Search the project for `[` to catch anything missed.
 
 | Field | Current value | Replace with |
 |---|---|---|
-| `founder.name` | `Kumud Tayal` | Done |
-| `contact.email` | `kumud.tayal.9@gmail.com` | Done (switch to a domain email later) |
+| `founder.name` | `""` | Hidden; the founder's note is signed "Founder, Hisaab" |
+| `contact.email` | `hisaab.lab@gmail.com` | Done (public address; form enquiries go to `ENQUIRY_TO_EMAIL`) |
 | `contact.phone` | `+91 98110 62693` | Done, or `""` to hide it |
 | `contact.location` | `New Delhi, India` | Done |
 | `contact.bookingUrl` | `""` | Cal.com or Calendly link (optional) |
@@ -27,7 +27,7 @@ Search the project for `[` to catch anything missed.
 |---|---|
 | `websiteUrl` | `[https://www.yourdomain.com]` (also generates the QR code) |
 | `websiteLabel` | `[www.yourdomain.com]` |
-| `email` | `kumud.tayal.9@gmail.com` (done) |
+| `email` | `hisaab.lab@gmail.com` (done) |
 | `linkedinLabel` | `""` (hidden; add a label to show a LinkedIn line) |
 | `founderName` | `""` (hidden; set a name to show a Founder line) |
 | `phone` | `+91 98110 62693` (done) |

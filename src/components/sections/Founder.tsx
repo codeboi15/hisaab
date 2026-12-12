@@ -22,8 +22,8 @@ export function Founder() {
               ))}
             </div>
             <div className="mt-10 border-t border-navy pt-5">
-              <p className="font-serif text-[20px] italic text-navy">{f.name}</p>
-              <p className="mt-1 text-[14px] text-muted">{f.role}</p>
+              <p className="font-serif text-[20px] italic text-navy">{f.name || f.role}</p>
+              {f.name && <p className="mt-1 text-[14px] text-muted">{f.role}</p>}
             </div>
           </article>
 

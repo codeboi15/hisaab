@@ -18,12 +18,12 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.example.com",
 
   founder: {
-    name: "Kumud Tayal",
+    name: "",
     role: "Founder, Hisaab",
   },
 
   contact: {
-    email: "kumud.tayal.9@gmail.com",
+    email: "hisaab.lab@gmail.com",
     /** Optional. Leave as "" to hide the phone line everywhere. */
     phone: "+91 98110 62693",
     location: "New Delhi, India",
