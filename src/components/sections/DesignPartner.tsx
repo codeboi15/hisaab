@@ -24,22 +24,15 @@ export function DesignPartner() {
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            {[
-              { t: d.involvesTitle, items: d.involves },
-              { t: d.suitsTitle, items: d.suits },
-            ].map((b, bi) => (
-              <div key={b.t} className={bi ? "mt-10" : ""}>
-                <p className="border-b border-ivory/30 pb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-ivory/60">{b.t}</p>
-                <ol>
-                  {b.items.map((it, i) => (
-                    <li key={it} className="grid grid-cols-[32px_1fr] border-b border-ivory/12 py-4 text-[15.5px] leading-[1.55] text-ivory/85">
-                      <span className="tabular text-[12px] text-forest-light">{bi ? "—" : String(i + 1).padStart(2, "0")}</span>
-                      {it}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
+            <p className="border-b border-ivory/30 pb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-ivory/60">{d.faqTitle}</p>
+            <dl>
+              {d.faq.map((item) => (
+                <div key={item.q} className="border-b border-ivory/12 py-5">
+                  <dt className="font-serif text-[19px] leading-snug text-ivory">{item.q}</dt>
+                  <dd className="mt-2 text-[15px] leading-[1.6] text-ivory/75">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>

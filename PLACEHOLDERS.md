@@ -39,13 +39,11 @@ The site is written for the research and discovery phase. These lines are commit
 
 | Where | Statement |
 |---|---|
-| Founder's note, `copy.ts` → `founder.letter` | Your wording, used as given: "Working with financial technology and large-scale data systems has highlighted…" |
-| Get involved, `getInvolved.involves` | "About 20 minutes, by video call, phone or in person." |
-| Get involved and FAQ | "No client data or documents are needed." |
-| FAQ, "What will you do with what I share?" | "We will not publish anything that identifies you or your organisation without your permission." |
-| FAQ, "Will Hisaab eventually build software?" | "…we would want it to work alongside the tools teams already use." |
+| Founder's note, `copy.ts` → `founder.letter` | Shortened from your wording, now in first person: "Working with financial technology and large-scale data systems has shown me…" |
+| Get involved, `getInvolved.body` | "A short conversation by video call, phone or in person." Hero note: "about 20 minutes". |
+| Get involved FAQ and hero note | "No client data" is needed, and "Please do not share confidential documents." |
 | Contact form footnote | "We use these details only to arrange a conversation." Add a privacy policy page if you start storing enquiries. |
-| Software section, `software.footnote` | "Hisaab has no integration or partnership with these products." Keep this true. |
+| Optional page `/illustration` | Synthetic data only. Linked from the research section; remove the link in `Capabilities.tsx` to hide it. |
 
 ## Assets you may want to add
 - A domain-based email address (a Gmail address weakens credibility with CA partners)

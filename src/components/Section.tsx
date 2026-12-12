@@ -32,12 +32,3 @@ export function Section({
     </section>
   );
 }
-
-export function Status({ label }: { label: string }) {
-  return (
-    <span className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.08em] text-subtle">
-      <span aria-hidden className="h-[7px] w-[7px] border border-subtle" />
-      {label}
-    </span>
-  );
-}

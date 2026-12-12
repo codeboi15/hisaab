@@ -27,13 +27,12 @@ export function Footer() {
             <ul className="mt-3 space-y-1.5 text-[14.5px] text-ivory/75">
               <li className="py-1.5">{siteConfig.contact.email}</li>
               <li className="py-1.5">{siteConfig.contact.location}</li>
-              <li className="py-1.5"><a href="#contact" className="text-ivory underline decoration-ivory/30 underline-offset-[6px] hover:decoration-ivory">{cta.header}</a></li>
+              <li className="py-1.5"><a href="/#contact" className="text-ivory underline decoration-ivory/30 underline-offset-[6px] hover:decoration-ivory">{cta.header}</a></li>
             </ul>
           </div>
         </div>
         <div className="flex flex-col gap-2 border-t border-ivory/15 py-6 text-[12.5px] text-ivory/55 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} Hisaab. An early-stage research initiative.</p>
-          <p>Hisaab is in its research and discovery phase. No product is currently available.</p>
         </div>
       </div>
     </footer>

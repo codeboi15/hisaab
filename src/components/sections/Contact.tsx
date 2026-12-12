@@ -78,10 +78,7 @@ export function Contact() {
       <div className="container-x">
         <div className="grid-12 gap-y-12 border-t border-rule-strong pb-20 pt-6 sm:pb-28">
           <div className="lg:col-span-4">
-            <p className="flex items-baseline gap-3">
-              <span className="index-num">{contact.index}</span>
-              <span className="kicker">{contact.label}</span>
-            </p>
+            <p className="kicker">{contact.label}</p>
             <h2 className="headline mt-8 text-balance">{contact.headline}</h2>
             <p className="lead mt-5">{contact.body}</p>
             <dl className="mt-10 border-t border-navy">

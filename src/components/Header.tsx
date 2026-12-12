@@ -25,7 +25,7 @@ export function Header() {
   return (
     <header className={`sticky top-0 z-40 bg-ivory/95 backdrop-blur-[2px] transition-shadow duration-200 ${scrolled || open ? "shadow-[0_1px_0_var(--color-rule-strong)]" : ""}`}>
       <div className="container-x flex h-[68px] items-center justify-between gap-6">
-        <a href="#top" aria-label="Hisaab home" className="shrink-0">
+        <a href="/#top" aria-label="Hisaab home" className="shrink-0">
           <Logo className="h-[30px] w-auto" />
         </a>
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
@@ -36,7 +36,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <a href="#contact" className="btn-primary hidden !py-2.5 !text-[14px] sm:inline-flex">{cta.header}</a>
+          <a href="/#contact" className="btn-primary hidden !py-2.5 !text-[14px] sm:inline-flex">{cta.header}</a>
           <button
             type="button"
             className="inline-flex h-10 items-center gap-2 border border-rule-strong px-3 text-[14px] text-navy lg:hidden"
@@ -56,7 +56,7 @@ export function Header() {
                 <span className="index-num">{String(i + 1).padStart(2, "0")}</span>{item.label}
               </a>
             ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="btn-primary my-5">{cta.header}</a>
+            <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary my-5">{cta.header}</a>
           </div>
         </nav>
       )}
